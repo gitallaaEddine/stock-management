@@ -15,16 +15,16 @@ Data is kept in memory and is lost when the program exits.
 
 ## Status
 
-The foundation (models, repository, menus, validation) works. Features marked `TODO` print "Not implemented yet" until their story is merged.
+The foundation (models, repository, menus, validation) works. Features marked `TODO` print "Not implemented yet" until their part is merged.
 
 ## Team
 
-| Member | Modules |
+| Member | Part |
 |---|---|
-| Allaa (lead) | Stock, sales, purchases, integration |
-| Moncef | Products, reports |
-| Youcef | Suppliers, inventory overview |
-| Mohamed | Categories, test scenarios, diagrams |
+| Allaa (lead) | Stock, sales, integration |
+| Moncef | Products, purchases |
+| Youcef | Suppliers, inventory overview, diagrams |
+| Mohamed | Categories, reports, test scenarios |
 
 ## Documentation
 
@@ -33,5 +33,5 @@ The foundation (models, repository, menus, validation) works. Features marked `T
 - [Design principles in this code](docs/design-principles.md)
 - [Diagrams](docs/diagrams.md)
 - [Backlog](docs/backlog.md)
-- [Copilot prompts](docs/prompts/00-how-to.md)
+- [How to do your part](docs/prompts/00-how-to.md)
 - [How to contribute](CONTRIBUTING.md)
