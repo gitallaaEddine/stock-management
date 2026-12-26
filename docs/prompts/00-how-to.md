@@ -1,10 +1,24 @@
-# How to use the prompts
+# How to do your part (same for all four)
 
-The 408 "Timed out reading request body" error means the request was too large to send in time. So:
+You do this **once**. Due **29 Dec**. We use **GitHub Desktop**: only buttons, no commands.
 
-1. **Never attach the course PDFs.** Their rules are summarised in [design-principles.md](../design-principles.md) and `.github/copilot-instructions.md`.
-2. Open a **new chat** for each prompt.
-3. Attach only the files listed in the prompt. `#file:` works in VS Code; in another editor, attach them by hand. If `copilot-instructions.md` is not loaded automatically, attach it too.
-4. Read the diff before you accept it, then run `mvn verify`.
-5. If it still times out, ask for one bullet of the prompt at a time.
-6. You must be able to explain your code at the presentation. Ask: "Explain this class and which principle it applies."
+## Before you start
+- Accept the GitHub invitation sent to your email.
+- Install [GitHub Desktop](https://desktop.github.com), Eclipse and JDK 17. Sign in to GitHub Desktop.
+
+## Steps
+1. **Download the project:** File > Clone repository > choose the project > Clone.
+2. **Make your own copy to work in (a "branch"):** Current branch > New branch > type the branch name from your file > Create.
+3. **Open it:** in Eclipse, File > Import > Maven > Existing Maven Projects > choose the cloned folder.
+4. **Write the code:** open your file in `docs/prompts/`, run its prompt in your AI assistant, and put the code in the files it names.
+5. **Test:** right-click the project > Run As > Maven test. Continue only when you see BUILD SUCCESS.
+6. **Save (commit):** in GitHub Desktop, check the changed files are yours, write your part name in "Summary", click **Commit**.
+7. **Upload (push):** click **Publish branch**.
+8. **Ask for review (pull request):** click **Create Pull Request**, then confirm on the web page. Send the link to Allaa.
+
+You are done. If the reviewer asks for a fix: change the code, **Commit**, then **Push origin**.
+
+## Help
+- The AI times out: ask for one task line at a time.
+- Red error or "conflict": do not guess. Send a screenshot to Allaa or Moncef.
+- Never attach the course PDFs. Read your code: you must explain it at the presentation.
