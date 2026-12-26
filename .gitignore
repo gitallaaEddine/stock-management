@@ -1,0 +1,10 @@
+target/
+out/
+bin/
+*.class
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+.DS_Store
