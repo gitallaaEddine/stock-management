@@ -20,6 +20,6 @@ public class InventoryController {
     }
 
     private void overview() {
-        throw new UnsupportedOperationException("TODO INV-2");
+    	 view.showSummary(service.summary());
     }
 }
