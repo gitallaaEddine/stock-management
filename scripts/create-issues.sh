@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# One issue per part. Run ONCE, after `gh auth login`.
+# One issue per part. Run ONCE, after `gh auth login`:
+#   ALLAA=user MONCEF=user YOUCEF=user MOHAMED=user bash scripts/create-issues.sh
 set -euo pipefail
 
 gh label create "Allaa" --force
-gh issue create --title "Allaa: Stock and sales" --label "Allaa" --body "$(cat <<'EOF'
+gh issue create --title "Allaa: Stock and sales" --label "Allaa" ${ALLAA:+--assignee "$ALLAA"} --body "$(cat <<'EOF'
 Due 29 Dec. Prompt: docs/prompts/allaa.md
 
 - [ ] STK-1: addStock/removeStock load the product, call increaseStock/decreaseStock, record a StockMovement (IN/OUT). Controller reads ID and quantity (min 1), reason MANUAL. A failed operation records nothing.
@@ -18,7 +19,7 @@ EOF
 )"
 
 gh label create "Moncef" --force
-gh issue create --title "Moncef: Products and purchases" --label "Moncef" --body "$(cat <<'EOF'
+gh issue create --title "Moncef: Products and purchases" --label "Moncef" ${MONCEF:+--assignee "$MONCEF"} --body "$(cat <<'EOF'
 Due 29 Dec. Prompt: docs/prompts/moncef.md
 
 - [ ] PRD-1: add (category must exist; duplicate ID is an error). Read all attributes with InputReader. List shows ID, name, selling price, quantity.
@@ -32,7 +33,7 @@ EOF
 )"
 
 gh label create "Youcef" --force
-gh issue create --title "Youcef: Suppliers, inventory and diagrams" --label "Youcef" --body "$(cat <<'EOF'
+gh issue create --title "Youcef: Suppliers, inventory and diagrams" --label "Youcef" ${YOUCEF:+--assignee "$YOUCEF"} --body "$(cat <<'EOF'
 Due 29 Dec. Prompt: docs/prompts/youcef.md
 
 - [ ] SUP-1: add and list (ID, name, phone, email, address). Invalid email, phone or duplicate ID shows an error.
@@ -46,7 +47,7 @@ EOF
 )"
 
 gh label create "Mohamed" --force
-gh issue create --title "Mohamed: Categories, reports and test scenarios" --label "Mohamed" --body "$(cat <<'EOF'
+gh issue create --title "Mohamed: Categories, reports and test scenarios" --label "Mohamed" ${MOHAMED:+--assignee "$MOHAMED"} --body "$(cat <<'EOF'
 Due 29 Dec. Prompt: docs/prompts/mohamed.md
 
 - [ ] CAT-1: add and list (ID min 1, name, description). Same ID twice shows an error.
