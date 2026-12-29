@@ -11,6 +11,10 @@ public class OutOfStockReport implements Report {
     @Override public String title() { return "Out-of-stock products"; }
 
     @Override public String generate() {
-        throw new UnsupportedOperationException("TODO RPT-1");
+        var items = products.findAll().stream().filter(Product::isOutOfStock).toList();
+        if (items.isEmpty()) return "No out-of-stock products.";
+        StringBuilder text = new StringBuilder();
+        for (Product p : items) text.append(p.getId()).append(" | ").append(p.getName()).append('\n');
+        return text.toString().stripTrailing();
     }
 }

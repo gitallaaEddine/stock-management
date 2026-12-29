@@ -3,6 +3,7 @@ package dz.usthb.stock.controller;
 import dz.usthb.stock.service.CategoryService;
 import dz.usthb.stock.view.CategoryView;
 import dz.usthb.stock.view.menu.Menu;
+import dz.usthb.stock.model.Category;
 
 /** GRASP Controller: interprets the user's requests and calls the service. */
 public class CategoryController {
@@ -24,22 +25,31 @@ public class CategoryController {
     }
 
     private void add() {
-        throw new UnsupportedOperationException("TODO CAT-1");
+        int id = view.categoryId("Category ID");
+        service.add(new Category(id, view.name(), view.description()));
+        view.io().print("Category added.");
     }
 
     private void update() {
-        throw new UnsupportedOperationException("TODO CAT-2");
+        int id = view.categoryId("Category ID");
+        service.update(id, view.name(), view.description());
+        view.io().print("Category updated.");
     }
 
     private void delete() {
-        throw new UnsupportedOperationException("TODO CAT-3");
+        int id = view.categoryId("Category ID");
+        if (view.confirm("Delete category " + id + "?")) {
+            service.delete(id);
+            view.io().print("Category deleted.");
+        } else view.io().print("Deletion cancelled.");
     }
 
     private void list() {
-        throw new UnsupportedOperationException("TODO CAT-1");
+        view.showCategories(service.findAll());
+        view.waitForEnter();
     }
 
     private void products() {
-        throw new UnsupportedOperationException("TODO CAT-4");
+        view.showProducts(service.productsIn(view.categoryId("Category ID")));
     }
 }

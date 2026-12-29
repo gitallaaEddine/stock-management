@@ -11,6 +11,17 @@ public class InventoryReport implements Report {
     @Override public String title() { return "Inventory report"; }
 
     @Override public String generate() {
-        throw new UnsupportedOperationException("TODO RPT-1");
+        var items = products.findAll();
+        if (items.isEmpty()) return "No products in inventory.";
+        StringBuilder text = new StringBuilder();
+        java.math.BigDecimal total = java.math.BigDecimal.ZERO;
+        for (Product product : items) {
+            var value = product.stockValue();
+            total = total.add(value);
+            text.append(product.getId()).append(" | ").append(product.getName())
+                    .append(" | quantity: ").append(product.getQuantity())
+                    .append(" | value: ").append(value).append(" DZD\n");
+        }
+        return text.append("Total inventory value: ").append(total).append(" DZD").toString();
     }
 }
