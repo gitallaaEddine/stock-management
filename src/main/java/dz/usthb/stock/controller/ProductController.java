@@ -1,5 +1,9 @@
 package dz.usthb.stock.controller;
 
+import java.math.BigDecimal;
+import java.util.List;
+import dz.usthb.stock.exception.NotFoundException;
+import dz.usthb.stock.model.Product;
 import dz.usthb.stock.service.ProductService;
 import dz.usthb.stock.view.ProductView;
 import dz.usthb.stock.view.menu.Menu;
@@ -25,26 +29,58 @@ public class ProductController {
     }
 
     private void add() {
-        throw new UnsupportedOperationException("TODO PRD-1");
+        Product product = view.readProduct();
+        service.add(product);
     }
 
     private void update() {
-        throw new UnsupportedOperationException("TODO PRD-2");
+        int id = view.readId();
+        service.findById(id);
+        String name = view.readName();
+        String description = view.readDescription();
+        int categoryId = view.readCategoryId();
+        BigDecimal purchasePrice = view.readPurchasePrice();
+        BigDecimal sellingPrice = view.readSellingPrice();
+        int minimumStock = view.readMinimumStock();
+        service.update(id, name, description, categoryId, purchasePrice, sellingPrice, minimumStock);
     }
 
     private void delete() {
-        throw new UnsupportedOperationException("TODO PRD-3");
+        int id = view.readId();
+        service.findById(id);
+        if (view.confirmDelete())
+            service.delete(id);
     }
 
     private void list() {
-        throw new UnsupportedOperationException("TODO PRD-1");
+        view.showList(service.findAll());
     }
 
     private void search() {
-        throw new UnsupportedOperationException("TODO PRD-4");
+        String term = view.readSearchTerm();
+        try {
+            int id = Integer.parseInt(term);
+            try {
+                Product product = service.findById(id);
+                view.showDetails(product, service.categoryName(product.getCategoryId()));
+            } catch (NotFoundException e) {
+                view.showNoMatches();
+            }
+        } catch (NumberFormatException e) {
+            List<Product> matches = service.searchByName(term);
+            if (matches.isEmpty()) {
+                view.showNoMatches();
+            } else {
+                for (Product product : matches) {
+                    view.showDetails(product, service.categoryName(product.getCategoryId()));
+                }
+            }
+        }
     }
 
     private void details() {
-        throw new UnsupportedOperationException("TODO PRD-4");
+        int id = view.readId();
+        Product product = service.findById(id);
+        view.showDetails(product, service.categoryName(product.getCategoryId()));
     }
 }
