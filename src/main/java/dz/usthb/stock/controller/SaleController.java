@@ -1,5 +1,7 @@
 package dz.usthb.stock.controller;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import dz.usthb.stock.service.SaleService;
 import dz.usthb.stock.view.SaleView;
 import dz.usthb.stock.view.menu.Menu;
@@ -22,14 +24,21 @@ public class SaleController {
     }
 
     private void create() {
-        throw new UnsupportedOperationException("TODO SAL-1");
+        Map<Integer, Integer> quantities = new LinkedHashMap<>();
+        do {
+            int id = view.readProductId();
+            // The same product typed twice becomes one line (capped to avoid int overflow).
+            quantities.merge(id, view.readQuantity(),
+                    (a, b) -> (int) Math.min((long) a + b, Integer.MAX_VALUE));
+        } while (view.askAnother());
+        view.showCreated(service.create(quantities));
     }
 
     private void history() {
-        throw new UnsupportedOperationException("TODO SAL-2");
+        view.showHistory(service.history());
     }
 
     private void details() {
-        throw new UnsupportedOperationException("TODO SAL-3");
+        view.showDetails(service.findById(view.readSaleId()));
     }
 }
