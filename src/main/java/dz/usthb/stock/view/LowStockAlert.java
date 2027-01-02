@@ -10,6 +10,10 @@ public class LowStockAlert implements StockObserver {
     public LowStockAlert(Io io) { this.io = io; }
 
     @Override public void onStockChanged(Product product) {
-        // TODO STK-3
+        if (product.isOutOfStock()) {
+            io.print("Warning: " + product.getName() + " is out of stock.");
+        } else if (product.isLowStock()) {
+            io.print("Warning: " + product.getName() + " is low: " + product.getQuantity() + " left.");
+        }
     }
 }

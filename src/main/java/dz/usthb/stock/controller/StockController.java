@@ -1,5 +1,6 @@
 package dz.usthb.stock.controller;
 
+import dz.usthb.stock.model.MovementReason;
 import dz.usthb.stock.model.Product;
 import dz.usthb.stock.repository.Repository;
 import dz.usthb.stock.service.StockService;
@@ -29,26 +30,30 @@ public class StockController {
     }
 
     private void add() {
-        throw new UnsupportedOperationException("TODO STK-1");
+        int id = view.readProductId();
+        service.addStock(id, view.readQuantity(), MovementReason.MANUAL);
+        view.showMessage("Stock added.");
     }
 
     private void remove() {
-        throw new UnsupportedOperationException("TODO STK-1");
+        int id = view.readProductId();
+        service.removeStock(id, view.readQuantity(), MovementReason.MANUAL);
+        view.showMessage("Stock removed.");
     }
 
     private void quantities() {
-        throw new UnsupportedOperationException("TODO STK-2");
+        view.showProducts(products.findAll(), "No products yet.");
     }
 
     private void history() {
-        throw new UnsupportedOperationException("TODO STK-2");
+        view.showMovements(service.history());
     }
 
     private void lowStock() {
-        throw new UnsupportedOperationException("TODO STK-4");
+        view.showProducts(service.lowStock(), "No low-stock products.");
     }
 
     private void outOfStock() {
-        throw new UnsupportedOperationException("TODO STK-4");
+        view.showProducts(service.outOfStock(), "No out-of-stock products.");
     }
 }
