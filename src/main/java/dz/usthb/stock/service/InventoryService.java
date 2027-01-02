@@ -1,5 +1,5 @@
 package dz.usthb.stock.service;
-
+import java.math.BigDecimal;
 import dz.usthb.stock.model.Category;
 import dz.usthb.stock.model.Product;
 import dz.usthb.stock.model.Supplier;
@@ -17,6 +17,17 @@ public class InventoryService {
     }
 
     public InventorySummary summary() {
-        throw new UnsupportedOperationException("TODO INV-1");
+    	 long units = 0;
+         long lowStock = 0;
+         long outOfStock = 0;
+         BigDecimal value = BigDecimal.ZERO;
+         for (Product p : products.findAll()) {
+             units += p.getQuantity();
+             if (p.isLowStock()) lowStock++;
+             if (p.isOutOfStock()) outOfStock++;
+             value = value.add(p.stockValue());
+         }
+         return new InventorySummary(products.findAll().size(), categories.findAll().size(),
+                 suppliers.findAll().size(), units, lowStock, outOfStock, value);
     }
 }
