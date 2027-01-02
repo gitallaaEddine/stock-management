@@ -4,6 +4,7 @@ import java.util.List;
 import dz.usthb.stock.model.Category;
 import dz.usthb.stock.model.Product;
 import dz.usthb.stock.repository.Repository;
+import dz.usthb.stock.exception.BusinessRuleException;
 
 public class CategoryService {
     private final Repository<Category> categories;
@@ -15,22 +16,26 @@ public class CategoryService {
     }
 
     public void add(Category category) {
-        throw new UnsupportedOperationException("TODO CAT-1");
+        categories.add(category);
     }
 
     public void update(int id, String name, String description) {
-        throw new UnsupportedOperationException("TODO CAT-2");
+        categories.getById(id).rename(name, description);
     }
 
     public void delete(int id) {
-        throw new UnsupportedOperationException("TODO CAT-3");
+        categories.getById(id);
+        boolean inUse = products.findAll().stream().anyMatch(p -> p.getCategoryId() == id);
+        if (inUse) throw new BusinessRuleException("Cannot delete category " + id + ": products still use it.");
+        categories.remove(id);
     }
 
     public List<Category> findAll() {
-        throw new UnsupportedOperationException("TODO CAT-1");
+        return List.copyOf(categories.findAll());
     }
 
     public List<Product> productsIn(int categoryId) {
-        throw new UnsupportedOperationException("TODO CAT-4");
+        categories.getById(categoryId);
+        return products.findAll().stream().filter(p -> p.getCategoryId() == categoryId).toList();
     }
 }
